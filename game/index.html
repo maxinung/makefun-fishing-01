@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Cove — One Day's Catch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"></div>
+    <div>
+      <h1>Ember Cove</h1>
+      <p>One day's catch, from first light to lantern time</p>
+    </div>
+  </div>
+  <div class="hud-chips">
+    <div class="chip"><span class="chip-label">Day</span><strong id="hud-day">1</strong></div>
+    <div class="chip"><span class="chip-label">Clock</span><strong id="hud-clock">06:00</strong></div>
+    <div class="chip"><span class="chip-label">Sky</span><strong id="hud-weather">Calm</strong></div>
+    <div class="chip coins"><span class="chip-label">Coins</span><strong id="hud-coins">40</strong></div>
+    <div class="chip"><span class="chip-label">Creel</span><strong id="hud-creel">0 fish · 0c</strong></div>
+    <div class="chip"><span class="chip-label">Goal</span><strong id="hud-goal">Earn 250c</strong></div>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="stage-wrap">
+    <canvas id="stage" width="960" height="700"></canvas>
+    <div id="banner" class="hidden"></div>
+    <div id="catch-card" class="hidden"></div>
+    <div id="day-end" class="hidden"></div>
+  </section>
+
+  <aside id="side">
+    <nav id="spot-bar" aria-label="Fishing spot">
+      <button class="spot-btn" data-spot="0"><b>1 · Shallows</b><span>fast bites, small fish</span></button>
+      <button class="spot-btn" data-spot="1"><b>2 · Kelp Beds</b><span>striped hunters hide here</span></button>
+      <button class="spot-btn" data-spot="2"><b>3 · Deep Channel</b><span>slow, heavy, valuable</span></button>
+    </nav>
+
+    <div id="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="log">Catch Log</button>
+      <button class="tab-btn" data-tab="shop">Shop</button>
+      <button class="tab-btn" data-tab="journal">Journal</button>
+    </div>
+
+    <section id="tab-log" class="tab-panel">
+      <div class="panel-head">
+        <h2>Today's creel</h2>
+        <strong id="log-total">0c</strong>
+      </div>
+      <ul id="catch-log"></ul>
+      <p id="log-empty">Nothing yet. Hold <b>Space</b> to charge a cast, let go to throw, and wait for the bobber to plunge.</p>
+      <button id="sell-btn" class="big-btn" disabled>Sell the whole creel</button>
+      <p class="fineprint">Prices are per kilo. A record fish earns a 25% bonus at the counter.</p>
+    </section>
+
+    <section id="tab-shop" class="tab-panel hidden">
+      <div class="panel-head">
+        <h2>Harbor shop</h2>
+        <strong id="shop-coins">40c</strong>
+      </div>
+      <div id="shop-list"></div>
+      <p class="fineprint">Gear stays yours across days. Better line survives harder runs; a brighter lure draws rarer fish.</p>
+    </section>
+
+    <section id="tab-journal" class="tab-panel hidden">
+      <div class="panel-head">
+        <h2>Cove journal</h2>
+        <strong id="journal-count">0 / 10</strong>
+      </div>
+      <ul id="journal-list"></ul>
+      <p class="fineprint">Some fish only feed at dawn or dusk. Watch the clock, not just the bobber.</p>
+    </section>
+  </aside>
+</main>
+
+<footer id="hintbar">
+  <span><b>Hold Space / mouse</b> charge cast · release to throw</span>
+  <span><b>Space / click</b> strike when the bobber plunges</span>
+  <span><b>Hold</b> to reel — ease off while the fish runs</span>
+  <span><b>1 2 3</b> spot · <b>L</b> log · <b>B</b> shop · <b>J</b> journal · <b>M</b> sound</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
